@@ -105,3 +105,19 @@ header .post-meta em a {
 html[data-mode=dark] #archives li:nth-child(odd) {
     background-color: #142B34 !important;
 }
+// Sidebar name: newer Chirpy puts the class on the link itself (a.site-title),
+// so the older "#sidebar .site-title a" rule above no longer matches.
+#sidebar a.site-title,
+#sidebar a.site-title:hover {
+    color: #C6B27D !important;
+    text-transform: uppercase;
+    font-family: Spectral, serif !important;
+    font-weight: 500;
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-align: center;
+    width: 100%;
+    margin-top: 0;
+}
