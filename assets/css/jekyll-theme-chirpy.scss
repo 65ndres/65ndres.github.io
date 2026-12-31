@@ -7,7 +7,7 @@
 {%- endif -%}';
 
 // dark-blue #0F2026 
-// blue #142B34
+// slate #1F2A36 (was teal #142B34)
 // light-beige #E5CFA1
 // beige #C6B27D
 // dark-beige #B68448
@@ -29,7 +29,7 @@ body, #sidebar, #topbar-wrapper, footer, .post-preview,
 #sidebar ul li.nav-item.active .nav-link, search, search:active, 
 #sidebar ul li.nav-item a.nav-link:hover,
 #sidebar .sidebar-bottom a {
-    background-color: #142B34;
+    background-color: #1F2A36;
 }
 
 #search-results a, #search-hints .post-tag, a, 
@@ -103,7 +103,7 @@ header .post-meta em a {
 }
 
 html[data-mode=dark] #archives li:nth-child(odd) {
-    background-color: #142B34 !important;
+    background-color: #1F2A36 !important;
 }
 // Sidebar name: newer Chirpy puts the class on the link itself (a.site-title),
 // so the older "#sidebar .site-title a" rule above no longer matches.
