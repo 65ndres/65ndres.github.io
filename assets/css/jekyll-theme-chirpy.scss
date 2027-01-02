@@ -156,15 +156,31 @@ body::before {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: url(/assets/img/leather-bg.jpg) center top / cover;
+    background: url(/assets/img/leather-bg.jpg) 0 0 / 420px auto repeat;
     filter: grayscale(1) brightness(3);
     mix-blend-mode: overlay;
     opacity: 0.45;
 }
 html[data-mode=dark] body { background-color: #1F2A36; }
-#sidebar { border-right: 1px solid rgba(182, 132, 72, 0.35) !important; }
-// Desktop only: on phones the sidebar slides over the page, so it stays solid there.
-@media (min-width: 850px) {
-    #sidebar { background-color: transparent !important; }
+// Sidebar: plain slate, no grain, with a gold stitched seam inside the copper edge.
+#sidebar {
+    background-color: #1F2A36 !important;
+    border-right: 1px solid rgba(182, 132, 72, 0.45) !important;
 }
+#sidebar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 6px;
+    border-right: 1px dashed rgba(198, 178, 125, 0.4);
+    pointer-events: none;
+}
+
+// The theme fades the table of contents in and out with gradients drawn in its
+// own dark gray, which showed as a black block on the slate. Use slate as the
+// theme's base color and drop those fades.
+html[data-mode=dark] { --main-bg: #1F2A36; }
+#panel-wrapper .toc-border-cover { display: none !important; }
+#toc-wrapper::before, #toc-wrapper::after { background: none !important; }
 #topbar-wrapper { border-bottom: 1px solid rgba(182, 132, 72, 0.25); }
