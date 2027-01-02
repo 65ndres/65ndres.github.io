@@ -121,3 +121,50 @@ html[data-mode=dark] #archives li:nth-child(odd) {
     width: 100%;
     margin-top: 0;
 }
+
+/* Daily Iron style: serif headings, copper rings, stitched cards */
+h1, h2, h3, h4, h5, h6, #sidebar a.site-title, #topbar-title, #post-list .card .card-body .card-title {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+}
+h1 { font-size: 2.6rem !important; }
+#sidebar a.site-title { font-size: 1.55rem; letter-spacing: 0.06em; }
+#sidebar .nav-link i {
+    width: 2rem; height: 2rem; line-height: 1.9rem; text-align: center;
+    border: 1px solid #B68448; border-radius: 50%; color: #C6B27D; margin-right: 0.9rem !important;
+}
+#sidebar ul li.nav-item.active .nav-link i { background: rgba(198, 178, 125, 0.15); }
+#post-list .card, .vp-card {
+    background: rgba(8, 18, 24, 0.45) !important;
+    border: 1px solid rgba(182, 132, 72, 0.45) !important;
+    outline: 1px dashed rgba(198, 178, 125, 0.28);
+    outline-offset: -7px;
+    border-radius: 10px !important;
+}
+.vp-num { border-color: #B68448 !important; color: #C6B27D !important; }
+html[data-mode=dark] {
+    --main-border-color: rgba(182, 132, 72, 0.3);
+    --card-border-color: rgba(182, 132, 72, 0.35);
+}
+
+/* Leather grain over the slate: a gray copy of the Daily Iron leather,
+   blended in overlay mode so the slate color stays the same. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url(/assets/img/leather-bg.jpg) center top / cover;
+    filter: grayscale(1) brightness(3);
+    mix-blend-mode: overlay;
+    opacity: 0.45;
+}
+html[data-mode=dark] body { background-color: #1F2A36; }
+#sidebar { border-right: 1px solid rgba(182, 132, 72, 0.35) !important; }
+// Desktop only: on phones the sidebar slides over the page, so it stays solid there.
+@media (min-width: 850px) {
+    #sidebar { background-color: transparent !important; }
+}
+#topbar-wrapper { border-bottom: 1px solid rgba(182, 132, 72, 0.25); }
